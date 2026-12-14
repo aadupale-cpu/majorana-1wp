@@ -1,0 +1,11 @@
+# Model weights & local caches
+*.gguf
+*.bin
+*.safetensors
+*.tar.gz
+.pnpm-store/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+runs/
