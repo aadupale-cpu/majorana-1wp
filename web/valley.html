@@ -1104,7 +1104,71 @@
     }
     /* === v15.1 MOBILE FIX END === */
 
-  </style>
+  
+<!-- M4N_V16_CSS_START -->
+<style id="m4n-v16-style">
+  .av-roam-anchor.v16-selected .av-focus-ring {
+    opacity: 1 !important;
+    box-shadow: 0 0 0 2px #d4af37, 0 0 18px rgba(212, 175, 55, 0.85) !important;
+    border-color: #ffe885 !important;
+  }
+  .v16-hover-badge {
+    position: absolute; left: 50%; top: -54px; transform: translateX(-50%);
+    padding: 3px 8px; border-radius: 999px; font-size: 10px; white-space: nowrap;
+    background: rgba(15, 14, 12, 0.9); color: #ffe885; border: 1px solid #c8a24a;
+    opacity: 0; pointer-events: none; transition: opacity 0.18s ease; z-index: 40;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .av-roam-anchor:hover .v16-hover-badge,
+  .av-roam-anchor.v16-selected .v16-hover-badge { opacity: 1; }
+
+  #v16-drawer {
+    --v16-bg: #f6f1e7; --v16-fg: #1d1a16; --v16-card: #efe7d6;
+    --v16-border: rgba(168, 132, 56, 0.45); --v16-gold: #b88b2e; --v16-term-bg: #121110;
+    position: fixed; top: 56px; right: 14px; bottom: 14px; width: 390px; max-width: calc(100vw - 24px);
+    background: var(--v16-bg); color: var(--v16-fg); border: 1px solid var(--v16-border);
+    border-radius: 14px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+    display: none; flex-direction: column; z-index: 9990; overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  [data-theme="void"] #v16-drawer, [data-theme="dark"] #v16-drawer, body.void #v16-drawer {
+    --v16-bg: #050506; --v16-fg: #f3ede0; --v16-card: #101014;
+    --v16-border: rgba(212, 175, 55, 0.45); --v16-gold: #ffe885; --v16-term-bg: #000000;
+  }
+  #v16-drawer.open { display: flex; }
+  .v16-hdr { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--v16-border); gap: 8px; }
+  .v16-title { font-weight: 700; font-size: 14px; color: var(--v16-gold); }
+  .v16-sub { font-size: 11px; opacity: 0.78; }
+  .v16-pill { font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--v16-gold); color: var(--v16-gold); }
+  .v16-tabs { display: flex; border-bottom: 1px solid var(--v16-border); }
+  .v16-tab { flex: 1; padding: 8px; font-size: 12px; font-weight: 600; background: transparent; color: var(--v16-fg); border: 0; cursor: pointer; opacity: 0.7; }
+  .v16-tab.active { opacity: 1; border-bottom: 2px solid var(--v16-gold); color: var(--v16-gold); }
+  .v16-body { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .v16-pane { display: none; flex-direction: column; gap: 10px; }
+  .v16-pane.active { display: flex; }
+  .v16-card { background: var(--v16-card); border: 1px solid var(--v16-border); border-radius: 10px; padding: 10px; }
+  .v16-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .v16-label { font-size: 11px; font-weight: 600; margin-bottom: 4px; display: block; opacity: 0.85; }
+  .v16-input, .v16-select, .v16-textarea {
+    width: 100%; box-sizing: border-box; padding: 7px 9px; border-radius: 8px;
+    border: 1px solid var(--v16-border); background: var(--v16-bg); color: var(--v16-fg); font-size: 12px;
+  }
+  .v16-btn {
+    padding: 6px 11px; border-radius: 8px; border: 1px solid var(--v16-gold);
+    background: transparent; color: var(--v16-gold); font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .v16-btn.primary { background: var(--v16-gold); color: #12100c; }
+  .v16-btn.danger { border-color: #d9423a; color: #ff7a72; }
+  .v16-log, .v16-term {
+    background: var(--v16-term-bg); color: #e8e2d2; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; line-height: 1.45; padding: 10px; border-radius: 8px; height: 180px; overflow-y: auto; white-space: pre-wrap;
+  }
+  @media (max-width: 900px) {
+    #v16-drawer { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-width: 100%; height: 74vh; border-radius: 16px 16px 0 0; }
+  }
+</style>
+<!-- M4N_V16_CSS_END -->
+</style>
 </head>
 <body>
   <div class="app-shell" id="appShell" data-mobile-tab="valley">
@@ -1174,6 +1238,7 @@
         <button type="button" class="os-tab-btn active" data-panel="build"><span class="kintsugi-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 6.0L3.0 10.0L6.8 14.0"/><path d="M13.2 6.0L17.0 10.0L13.2 14.0"/><path d="M11.6 4.2L9.6 9.6L11.0 10.6L8.4 16.0" stroke="#D4A64A" stroke-width="1.85"/></svg></span><span>Build</span></button>
         <button type="button" class="os-tab-btn" data-panel="runs"><span class="kintsugi-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3.0 6.2H17.0M4.4 8.6H15.6M6.2 6.2V16.4M13.8 6.2V16.4"/><path d="M5.6 12.6C7.8 10.8 12.2 10.8 14.4 12.6" stroke="#D4A64A" stroke-width="1.85"/></svg></span><span>Runs &amp; Gate</span><span class="os-tab-dot" id="hitlTabDot"></span></button>
         <button type="button" class="os-tab-btn" data-panel="os"><span class="kintsugi-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5.0 4.0H15.0V16.0H5.0Z" fill="currentColor" fill-opacity="0.07"/><path d="M3.6 4.0H16.4M3.6 16.0H16.4"/><path d="M7.4 7.6H12.6M7.4 10.4H11.6"/><path d="M10.4 4.2L9.2 8.8L11.2 11.8L9.8 15.8" stroke="#D4A64A" stroke-width="1.65"/></svg></span><span>Agent OS</span></button>
+        <button type="button" class="os-tab-btn" data-panel="files"><span class="kintsugi-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 5.4H8.0L9.6 7.2H16.8V15.4H3.2Z"/><path d="M9.6 7.2L8.4 11.4L10.6 12.6L9.2 15.4" stroke="#D4A64A" stroke-width="1.65"/></svg></span><span>Files</span></button>
       </div>
 
       <!-- TAB 1: BUILD & SHAPE -->
@@ -1191,6 +1256,25 @@
               <option value="godot-csharp">godot-csharp</option>
             </select>
             <button type="button" class="btn-secondary fit" id="applyProfileBtn" title="POST /api/agent-os/apply-profile">Apply</button>
+            <button type="button" class="btn-secondary fit" id="toggleNewProjBtn" style="border-color:var(--border-gold); color:var(--border-gold);" title="Create a new project & optional GitHub repo">+ New</button>
+          </div>
+          <div id="newProjDrawer" style="display:none; margin-top:8px; padding:9px; border:1px dashed var(--border-gold); border-radius:8px; background:rgba(212,166,74,0.06);">
+            <div class="inline-row" style="gap:6px; margin-bottom:6px;">
+              <input type="text" id="newProjName" class="form-control font-mono" placeholder="new-project-name" />
+              <select id="newProjTemplate" class="form-control fit" style="width:128px;">
+                <option value="html-vanilla">HTML / Vanilla JS</option>
+                <option value="python-cli">Python CLI</option>
+                <option value="vite-react">Vite + React</option>
+                <option value="godot-mono">Godot 4 Mono</option>
+                <option value="blank">Blank Repo</option>
+              </select>
+            </div>
+            <div class="inline-row" style="justify-content:space-between; align-items:center; gap:6px; font-size:11px;">
+              <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="checkbox" id="newProjPrivate" checked /> Private</label>
+              <label style="display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="checkbox" id="newProjPushGh" checked /> Push to GitHub</label>
+              <button type="button" class="btn-primary fit" id="createProjBtn" style="padding:4px 10px;">Create Project</button>
+            </div>
+            <div id="newProjMsg" class="font-mono" style="font-size:10px; margin-top:5px; color:var(--text-muted);"></div>
           </div>
         </section>
 
@@ -1302,6 +1386,36 @@
           </div>
         </section>
       </div>
+      <!-- TAB 4: FILES & LIVE HTML PREVIEW -->
+      <div class="os-panel" id="panel-files">
+        <section class="valley-card" style="display:flex; flex-direction:column; gap:7px; flex:1;">
+          <div class="section-header" style="margin-bottom:2px;">
+            <h2 class="section-title">Project Files &amp; Live Preview</h2>
+            <span class="font-mono" style="font-size:10px; color:var(--border-gold);" id="filesRepoBadge">repo</span>
+          </div>
+          <div class="inline-row" style="gap:5px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary fit" id="refreshFilesBtn">Refresh</button>
+            <button type="button" class="btn-secondary fit" id="previewHtmlBtn" style="border-color:var(--border-gold); color:var(--border-gold);">Live Preview</button>
+            <a id="openPreviewTabLink" href="/preview/my-vite-app/index.html" target="_blank" rel="noopener" class="btn-secondary fit" style="text-decoration:none; display:inline-flex; align-items:center;">New Tab</a>
+            <button type="button" class="btn-primary fit" id="pushGhBtn" style="margin-left:auto;">Push GitHub</button>
+          </div>
+          <div id="filesStatusMsg" class="font-mono" style="font-size:10px; color:var(--text-muted);"></div>
+          <div id="fileTreeList" class="font-mono" style="max-height:145px; overflow-y:auto; border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:4px; font-size:11px; background:rgba(0,0,0,0.22);"></div>
+          <div id="htmlPreviewWrap" style="display:none; border:1px solid var(--border-gold); border-radius:6px; overflow:hidden; background:#fff;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:3px 8px; background:#171a21; color:#d4a64a; font-size:10px;" class="font-mono">
+              <span id="htmlPreviewLabel">Preview</span>
+              <button type="button" id="closePreviewBtn" style="background:none; border:0; color:#f2ece1; cursor:pointer; font-size:11px;">Close</button>
+            </div>
+            <iframe id="htmlPreviewFrame" sandbox="allow-scripts allow-forms allow-same-origin" style="width:100%; height:220px; border:0; background:#fff;"></iframe>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="font-mono" id="activeFileLabel" style="font-size:10px; color:var(--text-muted);">Select a file to inspect or edit</span>
+            <button type="button" class="btn-secondary fit" id="saveFileBtn" style="padding:3px 9px; font-size:10px;">Save File</button>
+          </div>
+          <textarea id="fileEditorArea" class="form-control font-mono" style="flex:1; min-height:155px; font-size:11px; line-height:1.4; resize:vertical;" placeholder="// Click any file above to view or edit..."></textarea>
+        </section>
+      </div>
+
     </aside>
 
     <nav class="mobile-tabs">
@@ -1322,6 +1436,7 @@
     const PROJECT_STATUS_MAP = {
       queued:           { shrine: 'archive', action: 'idle',     label: 'Queued',           bubble: 'Queued in Foreman...',           buddy: 'geisha',    step: 'inject',  trail: '#D4A64A' },
       injecting:        { shrine: 'archive', action: 'idle',     label: 'Injecting OS',     bubble: 'Injecting standards & spec...',  buddy: 'geisha',    step: 'inject',  trail: '#D4A64A' },
+      shaping:          { shrine: 'archive', action: 'greeting', label: 'Shaping Spec',     bubble: 'Shiranui shaping spec plan...',  buddy: 'geisha',    step: 'inject',  trail: '#D4A64A' },
       coding:           { shrine: 'forge',   action: 'attack',   label: 'Coding',           bubble: 'Forging patch in /content/hot',  buddy: 'samurai',   step: 'code',    trail: '#D4A64A' },
       coded:            { shrine: 'forge',   action: 'greeting', label: 'Coded',            bubble: 'Patch ready for Quality Gate!',  buddy: 'samurai',   step: 'code',    trail: '#6E8B3D' },
       verifying:        { shrine: 'auditor', action: 'attack',   label: 'Verifying Gate',   bubble: 'Running Proof-Packet gate...',   buddy: 'ninja',     step: 'gate',    trail: '#D4A64A' },
@@ -3321,7 +3436,7 @@
           actor.onArriveStatus = statusKey;
           actor.onArriveDetail = bubble;
           engine.setAction(buddyKey, 'walk', statusKey);
-          engine.showSpeechBubble(buddyKey, `${mapping.label}: heading to ${sh.name}`, 2000);
+          engine.showSpeechBubble(buddyKey, bubble.length > 96 ? bubble.slice(0, 93) + '...' : bubble, 5500);
 
           if (statusKey === 'await_approval') {
             const other = partnerKey || 'inkSpirit';
@@ -4519,6 +4634,19 @@
           }
         }
 
+        // Live-sync Agent OS tabs when Shiranui writes mission.md / index.yml / plan.md
+        if (!replayOnly && ev.payload && ev.payload.agent_os_updated && liveMode) {
+          loadAgentOs(activeRepo).then(() => {
+            if (ev.payload.spec_dir) {
+              const sel = document.getElementById('specSelect');
+              if (sel) {
+                sel.value = ev.payload.spec_dir;
+                sel.dispatchEvent(new Event('change'));
+              }
+            }
+          }).catch(() => {});
+        }
+
         // Trigger world animation unless replaying old history
         if (!replayOnly) {
           const buddyKey = map.buddy || 'kitsune';
@@ -5104,5 +5232,871 @@
       };
     })();
   </script>
+
+<!-- M4N_V16_HTML_START -->
+<aside id="v16-drawer" aria-label="Agent Inspector and Override Drawer">
+  <div class="v16-hdr">
+    <div>
+      <div class="v16-title" id="v16CharName">Shiranui</div>
+      <div class="v16-sub" id="v16CharMeta">Archive Pagoda · agy · agy-default</div>
+    </div>
+    <div class="v16-row">
+      <span class="v16-pill" id="v16AgyPill">AGY: Ready</span>
+      <button class="v16-btn" id="v16CloseBtn" type="button">✕</button>
+    </div>
+  </div>
+  <div class="v16-tabs">
+    <button class="v16-tab active" data-tab="inspect" type="button">Inspector</button>
+    <button class="v16-tab" data-tab="route" type="button">Model &amp; API</button>
+    <button class="v16-tab" data-tab="pty" type="button">Raw CLI</button>
+  </div>
+  <div class="v16-body">
+    <div class="v16-pane active" data-pane="inspect">
+      <div class="v16-card">
+        <span class="v16-label">Live Thought &amp; Tool Stream</span>
+        <div class="v16-log" id="v16LogBox">[v16] Select any character to inspect live logs.</div>
+      </div>
+      <div class="v16-card">
+        <span class="v16-label">Steer &amp; Retry</span>
+        <input class="v16-input" id="v16SteerInput" placeholder="Inject operator steering note..." />
+        <div class="v16-row" style="margin-top:8px;">
+          <button class="v16-btn primary" id="v16SteerBtn" type="button">Steer &amp; Retry</button>
+          <button class="v16-btn danger" id="v16AbortBtn" type="button">Abort PID</button>
+        </div>
+      </div>
+      <div class="v16-card">
+        <span class="v16-label">Artifact Takeover (plan.md / worktree file)</span>
+        <input class="v16-input" id="v16TakeoverFile" value="plan.md" style="margin-bottom:6px;" />
+        <textarea class="v16-textarea" id="v16TakeoverText" rows="3" placeholder="Manual artifact override content..."></textarea>
+        <div class="v16-row" style="margin-top:8px;">
+          <button class="v16-btn" id="v16TakeoverBtn" type="button">Save &amp; Advance</button>
+          <button class="v16-btn" id="v16InboxBtn" type="button">Ingest Gemini Inbox</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="v16-pane" data-pane="route">
+      <div class="v16-card">
+        <label class="v16-row" style="justify-content:space-between; margin-bottom:8px;">
+          <span class="v16-label" style="margin:0;">Save AGY Quota (prefer NIM / Local L4)</span>
+          <input type="checkbox" id="v16SaveAgy" />
+        </label>
+        <span class="v16-label">Harness</span>
+        <select class="v16-select" id="v16Harness">
+          <option value="majorana-brain" selected>majorana-brain (Master CLI + Tool Loop)</option>
+          <option value="agy">agy (Antigravity CLI)</option>
+          <option value="cline">cline (Cline CLI v3)</option>
+          <option value="jscode">jscode (Cross-Family Inspector)</option>
+          <option value="opencode">opencode (Plan / Readonly)</option>
+          <option value="bash_gate">bash_gate (Deterministic)</option>
+        </select>
+        <span class="v16-label" style="margin-top:8px;">Provider</span>
+        <select class="v16-select" id="v16Provider">
+          <option value="agy">agy (T0 Paid Weekly)</option>
+          <option value="cline">cline (T1 Free Pass / BYOK)</option>
+          <option value="nvidia-nim">nvidia-nim (T2 ~40 RPM)</option>
+          <option value="local-l4">local-l4 (T3 Majorana-1 :11434)</option>
+        </select>
+        <span class="v16-label" style="margin-top:8px;">Model</span>
+        <select class="v16-select" id="v16Model">
+          <option value="agy-default">agy-default</option>
+          <option value="Majorana-1.gguf">Majorana-1.gguf</option>
+          <option value="deepseek-v4.1-flash">deepseek-v4.1-flash</option>
+          <option value="nemotron-3-ultra">nemotron-3-ultra</option>
+          <option value="cline-free-pass">cline-free-pass</option>
+        </select>
+        <div class="v16-row" style="margin-top:10px;">
+          <button class="v16-btn primary" id="v16ApplyRouteBtn" type="button">Apply Live Swap</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="v16-pane" data-pane="pty">
+      <div class="v16-card">
+        <div class="v16-row" style="margin-bottom:8px;">
+          <button class="v16-btn primary" id="v16PtyStartBtn" type="button">Take Over CLI</button>
+          <button class="v16-btn" id="v16PtyStopBtn" type="button">Hand Back to Foreman</button>
+        </div>
+        <div class="v16-term" id="v16TermOut">[pty] Idle. Click "Take Over CLI" to attach to worktree shell.</div>
+        <div class="v16-row" style="margin-top:8px;">
+          <input class="v16-input" id="v16PtyInput" placeholder="Type shell command and press Enter..." style="flex:1;" />
+          <button class="v16-btn" id="v16PtySendBtn" type="button">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+<!-- M4N_V16_HTML_END -->
+<!-- M4N_V16_JS_START -->
+<script id="m4n-v16-script">
+(function () {
+  const BUDDY_TO_CHAR = {
+    geisha: 'shiranui',
+    samurai: 'baiken',
+    ninja: 'yuzuriha',
+    kitsune: 'ahri',
+    inkSpirit: 'ink_mai'
+  };
+  const DEFAULT_AGENTS = {
+    save_agy_quota: false,
+    characters: {
+      shiranui: { display_name: 'Shiranui', shrine: 'Archive Pagoda', primary: { harness: 'agy', provider: 'agy', model: 'agy-default' } },
+      baiken: { display_name: 'Baiken', shrine: 'Build Forge', primary: { harness: 'cline', provider: 'local-l4', model: 'Majorana-1.gguf' } },
+      yuzuriha: { display_name: 'Yuzuriha', shrine: 'Auditor Tower', deterministic: true, primary: { harness: 'bash_gate', provider: 'local-deterministic', model: 'factory/evals' } },
+      ahri: { display_name: 'Ahri', shrine: 'Hot SSR Beacon', primary: { harness: 'jscode', provider: 'nvidia-nim', model: 'deepseek-v4.1-flash' } },
+      ink_mai: { display_name: 'Ink Mai', shrine: 'Dispatch Torii', primary: { harness: 'agy', provider: 'agy', model: 'agy-default' } }
+    }
+  };
+
+  let agentsState = JSON.parse(JSON.stringify(DEFAULT_AGENTS));
+  let selectedChar = 'shiranui';
+  let activePtyId = null;
+  let ptySource = null;
+  let dryRunMode = location.protocol === 'file:' || location.search.includes('dryRun=1');
+
+  const $ = (id) => document.getElementById(id);
+  const drawer = $('v16-drawer');
+
+  function appendLog(line) {
+    const box = $('v16LogBox');
+    if (!box) return;
+    box.textContent += '\n' + line;
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function appendTerm(text) {
+    const box = $('v16TermOut');
+    if (!box) return;
+    box.textContent += text;
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function apiJson(url, opts) {
+    if (dryRunMode) throw new Error('dry-run');
+    const res = await fetch(url, opts);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+
+  async function refreshConfig() {
+    try {
+      const [prov, ag] = await Promise.all([apiJson('/api/providers'), apiJson('/api/agents')]);
+      if (ag && ag.characters) agentsState = ag;
+      const agyQ = prov && prov.providers && prov.providers.agy && prov.providers.agy.quota;
+      $('v16AgyPill').textContent = agyQ ? (agyQ.ok ? 'AGY: Ready' : 'AGY: Fail-Safe') : 'AGY: Ready';
+    } catch (_) {
+      dryRunMode = true;
+      $('v16AgyPill').textContent = 'AGY: Dry-Run';
+    }
+    syncBadges();
+    renderSelected();
+  }
+
+  function syncBadges() {
+    document.querySelectorAll('.av-roam-anchor').forEach((anchor) => {
+      const charId = BUDDY_TO_CHAR[anchor.dataset.buddy] || anchor.dataset.buddy;
+      const spec = agentsState.characters[charId];
+      if (!spec) return;
+      let badge = anchor.querySelector('.v16-hover-badge');
+      if (!badge) {
+        badge = document.createElement('div');
+        badge.className = 'v16-hover-badge';
+        anchor.appendChild(badge);
+      }
+      const p = spec.primary || {};
+      badge.textContent = `${spec.display_name} · ${p.harness} · ${p.provider} · ${p.model}`;
+      anchor.classList.toggle('v16-selected', charId === selectedChar && drawer.classList.contains('open'));
+    });
+  }
+
+  function renderSelected() {
+    const spec = agentsState.characters[selectedChar];
+    if (!spec) return;
+    const p = spec.primary || {};
+    $('v16CharName').textContent = spec.display_name;
+    $('v16CharMeta').textContent = `${spec.shrine} · ${p.harness} · ${p.provider} · ${p.model}`;
+    $('v16SaveAgy').checked = Boolean(agentsState.save_agy_quota);
+    $('v16Harness').value = p.harness || 'opencode';
+    $('v16Provider').value = p.provider || 'local-l4';
+    $('v16Model').value = p.model || 'Majorana-1.gguf';
+    $('v16ApplyRouteBtn').disabled = Boolean(spec.deterministic);
+    syncBadges();
+  }
+
+  function formatEventLine(d) {
+    const ts = d.ts ? `[${d.ts}] ` : '';
+    const st = d.stage || 'log';
+    const att = d.attempt ? ` #${d.attempt}` : '';
+    const txt = d.detail || d.msg || d.line || '';
+    return `${ts}[${st}${att}] ${txt}`;
+  }
+
+  function openInspector(charId) {
+    selectedChar = charId;
+    drawer.classList.add('open');
+    renderSelected();
+    $('v16LogBox').textContent = `[v16] Attached inspector to ${agentsState.characters[charId].display_name}${dryRunMode ? ' (Dry-Run)' : ''}.`;
+    if (dryRunMode) {
+      setTimeout(() => appendLog(`[dry-run] ${charId}: heartbeat OK · route=${agentsState.characters[charId].primary.harness}/${agentsState.characters[charId].primary.model}`), 180);
+    } else {
+      fetch('/api/events').then((r) => r.json()).then((evs) => {
+        if (!Array.isArray(evs) || !evs.length) {
+          appendLog('[live] No events yet — dispatch a task or click Shape.');
+          return;
+        }
+        evs.slice(-25).forEach((d) => appendLog(formatEventLine(d)));
+      }).catch(() => {});
+    }
+  }
+
+  function bindHitboxes() {
+    const stage = document.getElementById('roamStage') || document.body;
+    stage.addEventListener('click', (ev) => {
+      const anchor = ev.target.closest('.av-roam-anchor');
+      if (!anchor) return;
+      const charId = BUDDY_TO_CHAR[anchor.dataset.buddy];
+      if (charId && agentsState.characters[charId]) openInspector(charId);
+    }, true);
+    let _badgeObsLock = false;
+    const _badgeObs = new MutationObserver(() => {
+      if (_badgeObsLock) return;
+      _badgeObsLock = true;
+      try { _badgeObs.disconnect(); syncBadges(); } finally {
+        _badgeObs.observe(stage, { childList: true, subtree: true });
+        _badgeObsLock = false;
+      }
+    });
+    _badgeObs.observe(stage, { childList: true, subtree: true });
+  }
+
+  document.querySelectorAll('.v16-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.v16-tab').forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.v16-pane').forEach((p) => p.classList.toggle('active', p.dataset.pane === btn.dataset.tab));
+    });
+  });
+
+  $('v16CloseBtn').addEventListener('click', () => { drawer.classList.remove('open'); syncBadges(); });
+
+  $('v16ApplyRouteBtn').addEventListener('click', async () => {
+    const payload = {
+      character: selectedChar,
+      save_agy_quota: $('v16SaveAgy').checked,
+      harness: $('v16Harness').value,
+      provider: $('v16Provider').value,
+      model: $('v16Model').value
+    };
+    try {
+      const res = await apiJson('/api/agent/route', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (res.agents) agentsState = res.agents;
+      appendLog(`[route] Updated ${selectedChar} -> ${payload.harness}/${payload.provider}/${payload.model}`);
+    } catch (_) {
+      agentsState.save_agy_quota = payload.save_agy_quota;
+      agentsState.characters[selectedChar].primary = { harness: payload.harness, provider: payload.provider, model: payload.model };
+      appendLog(`[dry-run] Swapped ${selectedChar} -> ${payload.harness}/${payload.provider}/${payload.model}`);
+    }
+    renderSelected();
+  });
+
+  $('v16SteerBtn').addEventListener('click', async () => {
+    const note = $('v16SteerInput').value.trim();
+    if (!note) return;
+    try {
+      await apiJson('/api/agent/override', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ task_id: 'active', note }) });
+      appendLog(`[override] Injected steering note: ${note}`);
+    } catch (_) {
+      appendLog(`[dry-run] Steering note queued for ${selectedChar}: ${note}`);
+    }
+    $('v16SteerInput').value = '';
+  });
+
+  $('v16TakeoverBtn').addEventListener('click', async () => {
+    const file_path = $('v16TakeoverFile').value.trim() || 'plan.md';
+    const content = $('v16TakeoverText').value;
+    try {
+      await apiJson('/api/agent/takeover', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ task_id: 'active', file_path, content }) });
+      appendLog(`[takeover] Saved ${file_path} and advanced stage.`);
+    } catch (_) {
+      appendLog(`[dry-run] Saved ${file_path} (${content.length} chars) and advanced.`);
+    }
+  });
+
+  $('v16AbortBtn').addEventListener('click', async () => {
+    try {
+      await apiJson('/api/agent/abort', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ task_id: 'active' }) });
+      appendLog(`[abort] Sent SIGTERM -> BLOCKED`);
+    } catch (_) {
+      appendLog(`[dry-run] Aborted ${selectedChar} -> BLOCKED`);
+    }
+  });
+
+  $('v16PtyStartBtn').addEventListener('click', async () => {
+    try {
+      const res = await apiJson('/api/pty/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ task_id: 'active', harness: agentsState.characters[selectedChar].primary.harness }) });
+      activePtyId = res.pty_id;
+      $('v16TermOut').textContent = `[pty] Connected ${activePtyId} (pid=${res.pid}, cwd=${res.cwd})\n`;
+      if (ptySource) ptySource.close();
+      ptySource = new EventSource('/api/pty/stream?pty_id=' + encodeURIComponent(activePtyId));
+      ptySource.onmessage = (ev) => { const d = JSON.parse(ev.data); appendTerm(d.chunk || ''); };
+    } catch (_) {
+      activePtyId = 'dry-pty-01';
+      $('v16TermOut').textContent = `[dry-run pty] Attached to /content/hot/wt/active ($ ${selectedChar})\n$ `;
+    }
+  });
+
+  async function sendPtyLine() {
+    const cmd = $('v16PtyInput').value;
+    if (!cmd) return;
+    $('v16PtyInput').value = '';
+    if (dryRunMode || activePtyId === 'dry-pty-01') {
+      appendTerm(cmd + '\n[dry-run] executed in worktree\n$ ');
+      return;
+    }
+    if (!activePtyId) return;
+    await apiJson('/api/pty/input', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pty_id: activePtyId, data: cmd + '\n' }) });
+  }
+  $('v16PtySendBtn').addEventListener('click', sendPtyLine);
+  $('v16PtyInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendPtyLine(); });
+
+  $('v16PtyStopBtn').addEventListener('click', async () => {
+    if (ptySource) { ptySource.close(); ptySource = null; }
+    if (activePtyId && !dryRunMode) {
+      await apiJson('/api/pty/stop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pty_id: activePtyId }) }).catch(() => {});
+    }
+    activePtyId = null;
+    appendTerm('\n[pty] Handed back to Foreman.\n');
+  });
+
+  $('v16InboxBtn').addEventListener('click', async () => {
+    try {
+      const res = await apiJson('/api/inbox/ingest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ task_id: 'active' }) });
+      $('v16TakeoverFile').value = 'plan.md';
+      $('v16TakeoverText').value = res.content || '';
+      appendLog(`[gemini-inbox] Ingested ${res.source} into worktree/plan.md`);
+    } catch (_) {
+      $('v16TakeoverFile').value = 'plan.md';
+      $('v16TakeoverText').value = '# Gemini Chat Seed Plan (Dry-Run)\n- Ingested from $COLD/inbox/latest_plan.md';
+      appendLog('[dry-run] Ingested Gemini Chat plan from $COLD/inbox/latest_plan.md');
+    }
+  });
+
+  function subscribeEvents() {
+    if (dryRunMode || typeof EventSource === 'undefined') return;
+    try {
+      const es = new EventSource('/api/stream');
+      es.onmessage = (ev) => {
+        try {
+          const d = JSON.parse(ev.data);
+          if (d.stage === 'FALLBACK_TRIGGERED') {
+            appendLog(`[FAILOVER] ${d.character}: ${d.from_route && d.from_route.harness} -> ${d.to_route && d.to_route.harness} (${d.reason})`);
+          } else if (d.stage) {
+            appendLog(formatEventLine(d));
+          }
+        } catch (_) {}
+      };
+    } catch (_) {}
+  }
+
+  bindHitboxes();
+  refreshConfig().then(subscribeEvents);
+})();
+</script>
+<!-- M4N_V16_JS_END -->
+<!-- M4N_V16_3_UNIFIED_UX -->
+<style>
+  #v16LayoutBar {
+    position: fixed; left: 16px; bottom: 16px; z-index: 9999;
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    background: rgba(31,25,18,0.92); padding: 6px 9px; border-radius: 12px;
+    border: 1.5px solid #C9972C; box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+  }
+  #v16LayoutBar button {
+    padding: 5px 9px; border-radius: 8px; border: 1px solid #C9972C;
+    background: #2C2319; color: #F7EED7; font: 600 11px/1.2 sans-serif;
+    cursor: pointer; white-space: nowrap;
+  }
+  #v16LayoutBar button:hover { background: #3E3122; }
+  #v16LayoutBar button.active { background: #C9972C; color: #1F1912; }
+  #v16LayoutBar button.warn { border-color: #E05A5A; color: #FFB3B3; }
+  body.v16-controls-only #stagePane { display: none !important; }
+  body.v16-controls-only #appShell { display: flex !important; grid-template-columns: 1fr !important; }
+  body.v16-controls-only .sidebar-pane {
+    width: 100% !important; max-width: 100% !important; flex: 1 1 100% !important;
+  }
+  body.v16-controls-only #v16-drawer.open {
+    width: min(52vw, 720px) !important; max-width: 96vw !important;
+  }
+  .v16-resize-grip {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 7px;
+    cursor: ew-resize; z-index: 50; background: transparent;
+  }
+  .v16-resize-grip:hover, .v16-resize-grip.dragging { background: rgba(201,151,44,0.45); }
+
+  /* v16.3.5 Live Thinking & Step Progress Bar */
+  #v16StepBar {
+    position: fixed; left: 14px; bottom: 54px; z-index: 9998;
+    width: 380px; max-width: calc(100vw - 28px);
+    background: rgba(24, 21, 17, 0.94); color: #F5EEDB;
+    border: 1px solid rgba(216, 176, 84, 0.55); border-radius: 10px;
+    padding: 8px 11px; font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35); backdrop-filter: blur(8px);
+    display: none; flex-direction: column; gap: 5px;
+  }
+  #v16StepBar.visible { display: flex; }
+  #v16StepBar .v16-sb-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em;
+  }
+  #v16StepBar .v16-sb-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  #v16StepBar .v16-spin {
+    width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0;
+    border: 2px solid rgba(229, 189, 103, 0.25); border-top-color: #E5BD67;
+    animation: v16spin 0.85s linear infinite;
+  }
+  #v16StepBar.state-done .v16-spin { animation: none; border-color: #6E8B3D; background: #6E8B3D; }
+  #v16StepBar.state-warn .v16-spin { animation: none; border-color: #D94A38; background: #D94A38; }
+  @keyframes v16spin { to { transform: rotate(360deg); } }
+  #v16StepBar .v16-sb-pill {
+    font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+    background: rgba(229, 189, 103, 0.18); color: #E5BD67; white-space: nowrap;
+  }
+  #v16StepBar.state-done .v16-sb-pill { background: rgba(110, 139, 61, 0.28); color: #B8DF78; }
+  #v16StepBar.state-warn .v16-sb-pill { background: rgba(217, 74, 56, 0.28); color: #FF9C90; }
+  #v16StepBar .v16-sb-track {
+    width: 100%; height: 6px; border-radius: 999px; overflow: hidden;
+    background: rgba(255,255,255,0.12);
+  }
+  #v16StepBar .v16-sb-fill {
+    height: 100%; width: 8%; border-radius: 999px;
+    background: linear-gradient(90deg, #B68222, #F0CB75, #B68222);
+    background-size: 200% 100%;
+    transition: width 0.35s ease;
+    animation: v16shimmer 1.8s linear infinite;
+  }
+  #v16StepBar.state-done .v16-sb-fill { background: #6E8B3D; animation: none; }
+  #v16StepBar.state-warn .v16-sb-fill { background: #D94A38; animation: none; }
+  @keyframes v16shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  #v16StepBar .v16-sb-detail {
+    font-size: 11px; color: #D8CEBA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+</style>
+<div id="v16LayoutBar">
+  <button id="v16QuickBtn" type="button">Inspector / CLI</button>
+  <button id="v16BtnHideIsland" type="button">Hide Island</button>
+  <button id="v16BtnNarrow" type="button" title="Narrower controls">Width -</button>
+  <button id="v16BtnWider" type="button" title="Wider controls">Width +</button>
+  <button id="v16BtnDismiss" class="warn" type="button">Dismiss Requests</button>
+  <button id="v16BtnResetView" type="button">Default View</button>
+</div>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const map = {geisha:'shiranui', samurai:'baiken', ninja:'yuzuriha', kitsune:'ahri', inkSpirit:'ink_mai'};
+  const drawer = $('v16-drawer');
+  const sidebar = document.querySelector('.sidebar-pane');
+
+  function openDrawer(charId){
+    if (drawer) drawer.classList.add('open');
+    const nameEl = $('v16CharName');
+    if (nameEl && charId) nameEl.textContent = charId.replace('_',' ').replace(/\b\w/g, c => c.toUpperCase());
+  }
+  function closeDrawer(ev){
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    if (drawer) drawer.classList.remove('open');
+  }
+  function curChar(){
+    return (($('v16CharName')?.textContent) || 'shiranui').trim().toLowerCase().replace(/\s+/g, '_');
+  }
+
+  // Capture-phase: character click, drawer close (X), and tab switching
+  document.addEventListener('click', function(ev){
+    const closeBtn = ev.target && ev.target.closest && ev.target.closest('#v16CloseBtn');
+    if (closeBtn) { closeDrawer(ev); return; }
+
+    const tab = ev.target && ev.target.closest && ev.target.closest('#v16-drawer .v16-tab');
+    if (tab) {
+      ev.preventDefault(); ev.stopPropagation();
+      const target = tab.dataset.tab;
+      document.querySelectorAll('#v16-drawer .v16-tab').forEach(b => b.classList.toggle('active', b === tab));
+      document.querySelectorAll('#v16-drawer .v16-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === target));
+      return;
+    }
+
+    if (ev.target && ev.target.closest && ev.target.closest('#v16-drawer')) return;
+    const anchor = ev.target && ev.target.closest && ev.target.closest('.av-roam-anchor');
+    if (anchor) openDrawer(map[anchor.dataset.buddy] || anchor.dataset.buddy || 'shiranui');
+  }, true);
+
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeDrawer(ev); });
+  $('v16QuickBtn')?.addEventListener('click', () => openDrawer('shiranui'));
+
+  // Layout Controls: Hide Island, Resize (Drag + Steppers), Dismiss Requests, Default View
+  const btnHide = $('v16BtnHideIsland'), btnNarrow = $('v16BtnNarrow'), btnWider = $('v16BtnWider');
+  const btnDismiss = $('v16BtnDismiss'), btnReset = $('v16BtnResetView');
+  let panelW = Number(localStorage.getItem('v16_panel_w') || 420);
+  let controlsOnly = localStorage.getItem('v16_controls_only') === '1';
+
+  function applyLayout(){
+    document.body.classList.toggle('v16-controls-only', controlsOnly);
+    btnHide.classList.toggle('active', controlsOnly);
+    btnHide.textContent = controlsOnly ? 'Show Island' : 'Hide Island';
+    if (!controlsOnly && sidebar) {
+      sidebar.style.width = panelW + 'px'; sidebar.style.minWidth = panelW + 'px'; sidebar.style.maxWidth = '85vw';
+    } else if (sidebar) { sidebar.style.width = ''; sidebar.style.minWidth = ''; }
+    if (drawer && !controlsOnly) { drawer.style.width = panelW + 'px'; drawer.style.maxWidth = '92vw'; }
+    else if (drawer) { drawer.style.width = ''; }
+    window.dispatchEvent(new Event('resize'));
+  }
+  function addGrip(el){
+    if (!el || el.querySelector('.v16-resize-grip')) return;
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    const grip = document.createElement('div'); grip.className = 'v16-resize-grip'; grip.title = 'Drag to resize';
+    el.appendChild(grip);
+    grip.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); grip.classList.add('dragging');
+      const onMove = (ev) => {
+        panelW = Math.max(280, Math.min(window.innerWidth - 120, window.innerWidth - ev.clientX));
+        localStorage.setItem('v16_panel_w', String(Math.round(panelW)));
+        applyLayout();
+      };
+      const onUp = () => {
+        grip.classList.remove('dragging');
+        window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp);
+      };
+      window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp);
+    });
+  }
+  addGrip(sidebar); addGrip(drawer);
+
+  btnHide.addEventListener('click', () => { controlsOnly = !controlsOnly; localStorage.setItem('v16_controls_only', controlsOnly ? '1' : '0'); applyLayout(); });
+  btnNarrow.addEventListener('click', () => { panelW = Math.max(280, panelW - 60); localStorage.setItem('v16_panel_w', String(panelW)); applyLayout(); });
+  btnWider.addEventListener('click', () => { panelW = Math.min(window.innerWidth - 100, panelW + 60); localStorage.setItem('v16_panel_w', String(panelW)); applyLayout(); });
+  btnDismiss.addEventListener('click', async () => {
+    btnDismiss.textContent = 'Dismissing...';
+    let ok = false;
+    try {
+      const r = await fetch('/api/tasks/dismiss', { method:'POST', headers:{'Content-Type':'application/json'}, body:'{}' });
+      ok = r.ok;
+    } catch (_) { ok = false; }
+    document.querySelectorAll('#hitlCard, .hitl-card, [data-hitl-card]').forEach(el => { el.style.display = 'none'; });
+    if ($('v16LogBox')) $('v16LogBox').textContent = ok ? '[v16] All queued/active requests dismissed.' : '[v16] Dismiss request failed (server unreachable).';
+    btnDismiss.textContent = ok ? 'Dismissed!' : 'Retry Dismiss';
+    setTimeout(() => { btnDismiss.textContent = 'Dismiss Requests'; }, 1500);
+  });
+  btnReset.addEventListener('click', () => {
+    controlsOnly = false; panelW = 420;
+    localStorage.removeItem('v16_controls_only'); localStorage.removeItem('v16_panel_w');
+    if (drawer) drawer.classList.remove('open');
+    applyLayout();
+  });
+
+  // v16.3.5 Live Thinking Spinner, Step Progress Bar & Loop Detector
+  const stepBar = document.createElement('div');
+  stepBar.id = 'v16StepBar';
+  stepBar.innerHTML =
+    '<div class="v16-sb-top">' +
+      '<div class="v16-sb-left"><span class="v16-spin"></span><span id="v16SbTitle">Majorana Idle</span></div>' +
+      '<span class="v16-sb-pill" id="v16SbPill">0/12 · 0s</span>' +
+    '</div>' +
+    '<div class="v16-sb-track"><div class="v16-sb-fill" id="v16SbFill"></div></div>' +
+    '<div class="v16-sb-detail" id="v16SbDetail">Waiting for task...</div>';
+  document.body.appendChild(stepBar);
+
+  let sbStep = 0, sbMax = 12, sbStartMs = 0, sbActive = false, sbFailStreak = 0;
+  function renderStepBar(title, detail, state){
+    stepBar.classList.add('visible');
+    stepBar.classList.remove('state-done', 'state-warn');
+    if (state === 'done') stepBar.classList.add('state-done');
+    if (state === 'warn') stepBar.classList.add('state-warn');
+    const elT = document.getElementById('v16SbTitle');
+    const elD = document.getElementById('v16SbDetail');
+    const elP = document.getElementById('v16SbPill');
+    const elF = document.getElementById('v16SbFill');
+    if (elT) elT.textContent = title;
+    if (elD) elD.textContent = detail;
+    const elapsed = sbStartMs ? Math.max(0, Math.round((Date.now() - sbStartMs) / 1000)) : 0;
+    const pct = state === 'done' ? 100 : Math.max(8, Math.min(96, Math.round((sbStep / Math.max(1, sbMax)) * 100)));
+    if (elP) elP.textContent = `Step ${sbStep}/${sbMax} · ${elapsed}s`;
+    if (elF) elF.style.width = pct + '%';
+  }
+  setInterval(() => {
+    if (!sbActive || !sbStartMs) return;
+    const elP = document.getElementById('v16SbPill');
+    const elapsed = Math.max(0, Math.round((Date.now() - sbStartMs) / 1000));
+    if (elP) elP.textContent = `Step ${sbStep}/${sbMax} · ${elapsed}s`;
+  }, 1000);
+
+  function handleStepEvent(ev){
+    if (!ev || !ev.stage) return;
+    const st = String(ev.stage).toLowerCase();
+    const msg = String(ev.detail || ev.msg || '');
+    const m = msg.match(/step\s+(\d+)\s*\/\s*(\d+)/i);
+    if (m) { sbStep = Number(m[1]); sbMax = Number(m[2]); }
+    else if (ev.attempt) { sbStep = Number(ev.attempt); }
+
+    if (st === 'injecting') {
+      sbStartMs = Date.now(); sbActive = true; sbFailStreak = 0; sbStep = 1;
+      renderStepBar('Waking Majorana-1...', msg, 'run');
+    } else if (st === 'coding' || st === 'coded' || st === 'verifying' || st === 'verified' || st === 'inspecting') {
+      if (!sbStartMs) sbStartMs = Date.now();
+      sbActive = true;
+      if (st === 'coded' || st === 'verified') sbFailStreak = 0;
+      const label = /thinking/i.test(msg) ? 'Majorana Thinking...' : (st === 'verifying' ? 'Running CLI...' : (st === 'coded' ? 'Wrote Code!' : 'Working...'));
+      renderStepBar(label, msg, 'run');
+    } else if (st === 'gate_failed') {
+      sbFailStreak += 1;
+      const label = sbFailStreak >= 2 ? 'LOOP DETECTED (' + sbFailStreak + 'x)' : 'Step Retry / Nudge';
+      renderStepBar(label, msg, 'warn');
+    } else if (st === 'await_approval' || st === 'merged') {
+      sbActive = false; sbFailStreak = 0;
+      renderStepBar(st === 'merged' ? 'Merged to Drive' : 'Ready for Approve & Merge', msg, 'done');
+    } else if (st === 'blocked' || st === 'rejected') {
+      sbActive = false;
+      renderStepBar(st === 'rejected' ? 'Dismissed / Rejected' : 'Stopped / Blocked', msg, 'warn');
+    }
+  }
+
+  if (location.protocol !== 'file:' && !location.search.includes('dryRun=1') && typeof EventSource !== 'undefined') {
+    try {
+      const sbEs = new EventSource('/api/stream');
+      sbEs.onmessage = (e) => { try { handleStepEvent(JSON.parse(e.data)); } catch (_) {} };
+    } catch (_) {}
+  }
+
+  applyLayout();
+})();
+</script>
+
+<script id="v16FilesAndProjectsScript">
+(function() {
+  const $ = (id) => document.getElementById(id);
+  let currentFilePath = '';
+
+  function currentRepo() {
+    const sel = $('repoSelect');
+    return (sel && sel.value) || 'my-vite-app';
+  }
+
+  function setStatus(msg, isErr) {
+    const el = $('filesStatusMsg');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.style.color = isErr ? '#e05a47' : '#d4a64a';
+  }
+
+  async function loadFileTree() {
+    const repo = currentRepo();
+    const badge = $('filesRepoBadge');
+    if (badge) badge.textContent = repo;
+    const link = $('openPreviewTabLink');
+    if (link) link.href = `/preview/${encodeURIComponent(repo)}/index.html`;
+    const list = $('fileTreeList');
+    if (!list) return;
+    list.innerHTML = '<div style="padding:6px; opacity:0.65;">Loading files...</div>';
+    try {
+      const r = await fetch(`/api/files/tree?repo=${encodeURIComponent(repo)}`);
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || 'Failed to load tree');
+      if (!data.files.length) {
+        list.innerHTML = '<div style="padding:6px; opacity:0.65;">(empty repository)</div>';
+        return;
+      }
+      list.innerHTML = '';
+      data.files.forEach((f) => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:3px 6px; border-radius:4px; cursor:pointer;';
+        row.onmouseenter = () => row.style.background = 'rgba(212,166,74,0.14)';
+        row.onmouseleave = () => row.style.background = (currentFilePath === f.path ? 'rgba(212,166,74,0.22)' : 'transparent');
+        if (currentFilePath === f.path) row.style.background = 'rgba(212,166,74,0.22)';
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = f.path;
+        nameSpan.style.overflow = 'hidden';
+        nameSpan.style.textOverflow = 'ellipsis';
+        nameSpan.style.whiteSpace = 'nowrap';
+        const meta = document.createElement('span');
+        meta.style.cssText = 'font-size:9px; opacity:0.75; margin-left:6px; flex-shrink:0;';
+        meta.textContent = f.is_html ? 'HTML' : `${f.size}B`;
+        if (f.is_html) meta.style.color = '#d4a64a';
+        row.appendChild(nameSpan);
+        row.appendChild(meta);
+        row.addEventListener('click', () => openRepoFile(f.path, f.is_html));
+        list.appendChild(row);
+      });
+    } catch (err) {
+      list.innerHTML = `<div style="padding:6px; color:#e05a47;">${err.message}</div>`;
+    }
+  }
+
+  async function openRepoFile(relPath, isHtml) {
+    const repo = currentRepo();
+    currentFilePath = relPath;
+    const lbl = $('activeFileLabel');
+    if (lbl) lbl.textContent = `${repo}/${relPath}`;
+    try {
+      const r = await fetch(`/api/files/read?repo=${encodeURIComponent(repo)}&path=${encodeURIComponent(relPath)}`);
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || 'Read failed');
+      const ed = $('fileEditorArea');
+      if (ed) ed.value = data.content || '';
+      if (isHtml) {
+        const link = $('openPreviewTabLink');
+        if (link) link.href = `/preview/${encodeURIComponent(repo)}/${relPath}`;
+      }
+      setStatus(`Loaded ${relPath} (${data.size} bytes)`, false);
+    } catch (err) {
+      setStatus(err.message, true);
+    }
+  }
+
+  function showHtmlPreview() {
+    const repo = currentRepo();
+    const target = (currentFilePath && currentFilePath.toLowerCase().endsWith('.html')) ? currentFilePath : 'index.html';
+    const url = `/preview/${encodeURIComponent(repo)}/${target}?t=${Date.now()}`;
+    const wrap = $('htmlPreviewWrap');
+    const frame = $('htmlPreviewFrame');
+    const lbl = $('htmlPreviewLabel');
+    const link = $('openPreviewTabLink');
+    if (wrap) wrap.style.display = 'block';
+    if (frame) frame.src = url;
+    if (lbl) lbl.textContent = `Preview: ${repo}/${target}`;
+    if (link) link.href = `/preview/${encodeURIComponent(repo)}/${target}`;
+  }
+
+  $('toggleNewProjBtn')?.addEventListener('click', () => {
+    const d = $('newProjDrawer');
+    if (!d) return;
+    d.style.display = d.style.display === 'none' ? 'block' : 'none';
+    if (d.style.display === 'block') $('newProjName')?.focus();
+  });
+
+  $('createProjBtn')?.addEventListener('click', async () => {
+    const name = ($('newProjName')?.value || '').trim();
+    const template = $('newProjTemplate')?.value || 'html-vanilla';
+    const priv = Boolean($('newProjPrivate')?.checked);
+    const pushGh = Boolean($('newProjPushGh')?.checked);
+    const msg = $('newProjMsg');
+    if (!name) {
+      if (msg) msg.textContent = 'Enter a project name first.';
+      return;
+    }
+    if (msg) { msg.style.color = '#d4a64a'; msg.textContent = 'Scaffolding project...'; }
+    try {
+      const r = await fetch('/api/repos/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, template, private: priv, push_github: pushGh })
+      });
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || 'Create failed');
+      const sel = $('repoSelect');
+      if (sel) {
+        let opt = Array.from(sel.options).find((o) => o.value === data.repo);
+        if (!opt) {
+          opt = document.createElement('option');
+          opt.value = data.repo;
+          opt.textContent = data.repo;
+          sel.appendChild(opt);
+        }
+        sel.value = data.repo;
+        sel.dispatchEvent(new Event('change'));
+      }
+      if ($('newProjName')) $('newProjName').value = '';
+      const ghNote = data.github ? (data.github.ok ? ` | GitHub: ${data.github.url}` : ` | GitHub note: ${data.github.error}`) : '';
+      if (msg) { msg.style.color = '#87b357'; msg.textContent = `Created ${data.repo} (${data.template})${ghNote}`; }
+      loadFileTree();
+    } catch (err) {
+      if (msg) { msg.style.color = '#e05a47'; msg.textContent = err.message; }
+    }
+  });
+
+  $('refreshFilesBtn')?.addEventListener('click', loadFileTree);
+  $('previewHtmlBtn')?.addEventListener('click', showHtmlPreview);
+  $('closePreviewBtn')?.addEventListener('click', () => {
+    const w = $('htmlPreviewWrap');
+    if (w) w.style.display = 'none';
+  });
+
+  $('saveFileBtn')?.addEventListener('click', async () => {
+    if (!currentFilePath) { setStatus('Select a file first.', true); return; }
+    const repo = currentRepo();
+    const content = $('fileEditorArea')?.value || '';
+    try {
+      const r = await fetch('/api/files/write', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ repo, path: currentFilePath, content })
+      });
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || 'Save failed');
+      setStatus(`Saved ${currentFilePath} (${data.bytes} bytes)`, false);
+      if (currentFilePath.toLowerCase().endsWith('.html') && $('htmlPreviewWrap')?.style.display === 'block') {
+        showHtmlPreview();
+      }
+    } catch (err) {
+      setStatus(err.message, true);
+    }
+  });
+
+  $('pushGhBtn')?.addEventListener('click', async () => {
+    const repo = currentRepo();
+    setStatus(`Pushing ${repo} to GitHub...`, false);
+    try {
+      const r = await fetch('/api/repos/push', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ repo, private: true })
+      });
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || 'Push failed');
+      setStatus(`Pushed to ${data.url} (${data.branch})`, false);
+    } catch (err) {
+      setStatus(err.message, true);
+    }
+  });
+
+
+  // Ensure verified NVIDIA NIM 1M Nemotron models are always selectable in #modelSelect
+  const NIM_MODELS = [
+    { id: 'nvidia/nemotron-3-ultra-550b-a55b', label: 'Nemotron 3 Ultra 550B (NIM 1M)' },
+    { id: 'nvidia/nemotron-3.5-super-vl-120b-a12b', label: 'Nemotron 3.5 Super 120B (NIM)' },
+    { id: 'nvidia/nemotron-3.5-lightning-30b-a3b', label: 'Nemotron 3.5 Lightning 30B (NIM 1M)' },
+    { id: 'majorana-1', label: 'Majorana-1 (Local L4 GGUF)' }
+  ];
+  function ensureNimModelOptions() {
+    const sel = document.getElementById('modelSelect');
+    if (!sel) return;
+    NIM_MODELS.forEach((m) => {
+      if (!Array.from(sel.options).some((o) => o.value === m.id)) {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent = m.label;
+        sel.insertBefore(opt, sel.firstChild);
+      }
+    });
+  }
+  ensureNimModelOptions();
+  setTimeout(ensureNimModelOptions, 1500);
+
+  document.querySelector('[data-panel="files"]')?.addEventListener('click', loadFileTree);
+  $('repoSelect')?.addEventListener('change', () => {
+    currentFilePath = '';
+    if ($('panel-files')?.classList.contains('active')) loadFileTree();
+  });
+
+  // Auto-refresh file tree when Baiken writes a file over SSE
+  try {
+    const es = new EventSource('/api/stream');
+    es.onmessage = (e) => {
+      try {
+        const ev = JSON.parse(e.data);
+        if (ev && (ev.stage === 'coded' || (ev.payload && ev.payload.agent_os_updated))) {
+          if ($('panel-files')?.classList.contains('active')) loadFileTree();
+        }
+      } catch (_) {}
+    };
+  } catch (_) {}
+})();
+</script>
+
 </body>
 </html>
